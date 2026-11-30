@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-spa-cream text-spa-charcoal font-sans;
+    font-size: 16px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-spa-teal text-white px-6 py-3 rounded-full font-sans font-medium text-sm tracking-wide
+           hover:bg-spa-tealDark transition-all duration-300 inline-flex items-center gap-2 shadow-md;
+  }
+  .btn-outline {
+    @apply border-2 border-spa-teal text-spa-teal px-6 py-3 rounded-full font-sans font-medium text-sm tracking-wide
+           hover:bg-spa-teal hover:text-white transition-all duration-300 inline-flex items-center gap-2;
+  }
+  .btn-white {
+    @apply bg-white text-spa-teal px-6 py-3 rounded-full font-sans font-medium text-sm tracking-wide
+           hover:bg-spa-beige transition-all duration-300 inline-flex items-center gap-2 shadow-md;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-serif font-medium text-spa-charcoal text-center;
+  }
+  .section-subtitle {
+    @apply text-spa-gray text-center font-sans text-base mt-2;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300;
+  }
+  .lotus-divider {
+    @apply flex items-center justify-center gap-4 my-4;
+  }
+}
+
+/* Lightbox */
+.lightbox-overlay {
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Back to top */
+.back-to-top {
+  @apply fixed bottom-24 right-6 w-12 h-12 bg-spa-teal text-white rounded-full flex items-center justify-center
+         shadow-lg hover:bg-spa-tealDark transition-all duration-300 z-50;
+}
+
+/* Mobile menu */
+.mobile-menu-enter {
+  animation: slideDown 0.25s ease;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
