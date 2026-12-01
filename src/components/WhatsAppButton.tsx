@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { X, Send } from 'lucide-react';
+import { contactInfo } from '../data/contact';
 
-const WA_NUMBER = '21629604150'; // +216 29 604 150
+const WA_NUMBER = contactInfo.whatsapp.replace(/\D/g, ''); // 21629604150
 
 const WhatsAppIcon = () => (
   <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
@@ -27,8 +28,8 @@ export default function WhatsAppButton() {
           style={{ animation: 'slideUpFade 0.25s ease' }}>
           {/* Header */}
           <div className="bg-[#25D366] px-4 py-4 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-              <WaFace />
+            <div className="w-10 h-10 rounded-full bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden">
+              <img src="/images/logo.jpg" alt="Houda Yasmine Marina & Spa" className="w-full h-full object-contain" />
             </div>
             <div className="flex-1">
               <div className="font-sans font-semibold text-white text-sm">Houda Yasmine Marina &amp; Spa</div>
@@ -93,10 +94,4 @@ export default function WhatsAppButton() {
     </>
   );
 }
-
-const WaFace = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
-    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
-  </svg>
-);
 

@@ -100,15 +100,22 @@ export default function Contact() {
                   </a>
                 )}
                 {contactInfo.address && (
-                  <div className="flex items-start gap-4">
-                    <div className="w-11 h-11 rounded-full bg-spa-beige flex items-center justify-center shrink-0">
+                  <a
+                    href={contactInfo.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-4 group"
+                  >
+                    <div className="w-11 h-11 rounded-full bg-spa-beige flex items-center justify-center group-hover:bg-spa-teal/10 transition-colors shrink-0">
                       <MapPin size={18} className="text-spa-teal" />
                     </div>
                     <div>
                       <div className="text-xs text-spa-gray font-sans">Adresse</div>
-                      <div className="font-sans font-medium text-spa-charcoal">{contactInfo.address}</div>
+                      <div className="font-sans font-medium text-spa-charcoal group-hover:text-spa-teal transition-colors">
+                        {contactInfo.address}
+                      </div>
                     </div>
-                  </div>
+                  </a>
                 )}
 
                 {/* Opening hours */}
@@ -148,16 +155,27 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Map placeholder */}
+            {/* Map section */}
             {contactInfo.address ? (
-              <div className="rounded-2xl overflow-hidden h-64 bg-gray-100 flex items-center justify-center">
-                <div className="text-center text-spa-gray">
-                  <MapPin size={32} className="mx-auto mb-2 text-spa-teal" />
-                  <p className="font-sans text-sm">{contactInfo.address}</p>
+              <div className="bg-white rounded-2xl shadow-md overflow-hidden">
+                <iframe
+                  title="Localisation Houda Yasmine Marina & Spa"
+                  src={contactInfo.mapsEmbedUrl}
+                  className="w-full h-64 border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+                <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-spa-charcoal font-sans text-sm">
+                    <MapPin size={16} className="text-spa-teal shrink-0" />
+                    <span>{contactInfo.address}</span>
+                  </div>
                   <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contactInfo.address)}`}
-                    target="_blank" rel="noopener noreferrer"
-                    className="btn-outline text-xs mt-4 inline-flex"
+                    href={contactInfo.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-outline text-xs shrink-0 self-start sm:self-auto"
                   >
                     Voir sur Google Maps
                   </a>

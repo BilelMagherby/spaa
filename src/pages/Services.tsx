@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Clock, Euro, Calendar } from 'lucide-react';
 import { rituels, estheticServices, massages, cures } from '../data/services';
+import { contactInfo } from '../data/contact';
 
 const SectionHeader = ({ id, title }: { id: string; title: string }) => (
   <div id={id} className="pt-8 pb-10 text-center scroll-mt-24">
@@ -14,15 +15,19 @@ const SectionHeader = ({ id, title }: { id: string; title: string }) => (
 );
 
 function ReserverBtn({ service }: { service: string }) {
-  const navigate = useNavigate();
-  const handleClick = () => {
-    navigate(`/contact?service=${encodeURIComponent(service)}`);
-    setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
-  };
+  const waNumber = contactInfo.whatsapp.replace(/\D/g, '');
+  const text = `Bonjour Houda Yasmine Marina & Spa, je souhaite réserver ce soin : ${service}.`;
+  const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+
   return (
-    <button onClick={handleClick} className="btn-primary text-xs">
+    <a
+      href={waUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="btn-primary text-xs"
+    >
       <Calendar size={13} /> Réserver ce soin
-    </button>
+    </a>
   );
 }
 

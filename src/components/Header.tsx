@@ -2,13 +2,12 @@ import { useState, useEffect } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Menu, X, ChevronDown, Calendar } from 'lucide-react';
 
-const LotusIcon = () => (
-  <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M32 52C32 52 12 42 12 26C12 18 18 12 26 12C28.5 12 30.8 12.8 32.7 14.2C34.6 12.8 36.9 12 39.4 12C47.4 12 53.4 18 53.4 26C53.4 42 32 52 32 52Z" fill="#1a8c82" opacity="0.2"/>
-    <path d="M32 52C32 52 20 44 16 34C18 36 22 38 26 38C28 38 30 37.4 31.5 36.2C33 37.4 35 38 37 38C41 38 45 36 47 34C43 44 32 52 32 52Z" fill="#1a8c82" opacity="0.5"/>
-    <path d="M32 50C32 50 24 42 20 32C22 33 25 34 28 33.5C29.5 33.2 31 32.5 32 31.5C33 32.5 34.5 33.2 36 33.5C39 34 42 33 44 32C40 42 32 50 32 50Z" fill="#1a8c82"/>
-    <circle cx="32" cy="30" r="4" fill="#1a8c82"/>
-  </svg>
+const BrandLogo = () => (
+  <img
+    src="/images/logo.jpg"
+    alt="Logo Houda Yasmine Marina & Spa"
+    className="w-11 h-11 object-contain rounded-lg"
+  />
 );
 
 
@@ -53,8 +52,8 @@ export default function Header() {
     >
       <div className="max-w-6xl mx-auto px-4 flex items-center justify-between gap-4">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2 shrink-0" onClick={() => setMenuOpen(false)}>
-          <LotusIcon />
+        <Link to="/" className="flex items-center gap-2.5 shrink-0" onClick={() => setMenuOpen(false)}>
+          <BrandLogo />
           <div className="leading-tight">
             <div className="font-serif font-semibold text-spa-teal text-lg leading-none">Houda Yasmine</div>
             <div className="font-sans text-xs text-spa-gray tracking-wider">Marina &amp; Spa</div>
