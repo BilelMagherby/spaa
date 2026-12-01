@@ -207,6 +207,53 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── NOTRE RESPONSABLE ──────────────────────────── */}
+      <section className="py-16 md:py-20 bg-spa-cream">
+        <div className="max-w-5xl mx-auto px-4">
+          <div className="reveal relative overflow-hidden rounded-3xl border border-spa-teal/10 bg-white shadow-xl">
+            <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-spa-beige/70" />
+            <div className="relative grid items-center gap-8 p-7 sm:p-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 md:p-14">
+              <div className="mx-auto w-full max-w-[280px]">
+                <div className="relative aspect-square overflow-hidden rounded-full border-[10px] border-spa-beige shadow-lg ring-1 ring-spa-teal/15">
+                  <img
+                    src="/images/avatar.jpg"
+                    alt="Portrait de la responsable du spa"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="mx-auto mt-5 flex w-fit items-center gap-2 rounded-full bg-spa-beige px-4 py-2 text-xs font-medium tracking-wide text-spa-teal">
+                  <span className="h-2 w-2 rounded-full bg-spa-teal" />
+                  À votre écoute
+                </div>
+              </div>
+
+              <div className="text-center md:text-left">
+                <div className="mb-4 flex items-center justify-center gap-3 md:justify-start">
+                  <span className="h-px w-10 bg-spa-teal/40" />
+                  <p className="text-xs font-medium uppercase tracking-[0.22em] text-spa-teal">
+                    Votre bien-être avant tout
+                  </p>
+                </div>
+                <h2 className="font-serif text-4xl font-medium text-spa-charcoal sm:text-5xl">
+                  Imen Chihaoui
+                </h2>
+                <p className="mt-2 font-serif text-xl italic text-spa-teal">
+                  Responsable du spa
+                </p>
+                <p className="mx-auto mt-5 max-w-lg font-sans text-base leading-relaxed text-spa-gray md:mx-0">
+                  Toute l’équipe vous accueille avec attention pour faire de chaque visite un véritable moment de détente.
+                </p>
+                <div className="mt-7 flex items-center justify-center gap-3 md:justify-start">
+                  <span className="h-px w-8 bg-spa-teal/30" />
+                  <Sparkles size={18} className="text-spa-teal/70" />
+                  <span className="h-px w-8 bg-spa-teal/30" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
