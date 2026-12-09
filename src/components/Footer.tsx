@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Phone } from 'lucide-react';
 import { contactInfo } from '../data/contact';
+import { useLanguage } from '../i18n';
 
 const FbIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -14,6 +15,7 @@ const IgIcon = () => (
 );
 
 export default function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="bg-spa-tealDark text-white">
       <div className="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
@@ -28,17 +30,17 @@ export default function Footer() {
               <div className="text-xs text-spa-accent tracking-wider">Marina &amp; Spa</div>
             </div>
           </div>
-          <p className="text-sm text-white/70 font-sans">Prenez soin de vous, naturellement.</p>
+          <p className="text-sm text-white/70 font-sans">{t('Prenez soin de vous, naturellement.')}</p>
         </div>
 
         {/* Navigation */}
         <div>
-          <h3 className="font-serif font-medium text-base mb-3">Navigation</h3>
+          <h3 className="font-serif font-medium text-base mb-3">{t('Navigation')}</h3>
           <ul className="flex flex-col gap-2">
             {[['/', 'Accueil'], ['/services', 'Services'], ['/contact', 'Contact'], ['/contact', 'Réserver un soin']].map(([to, label]) => (
               <li key={label}>
                 <Link to={to} className="text-sm text-white/70 hover:text-white transition-colors font-sans">
-                  {label}
+                  {t(label)}
                 </Link>
               </li>
             ))}
@@ -47,7 +49,7 @@ export default function Footer() {
 
         {/* Contact */}
         <div>
-          <h3 className="font-serif font-medium text-base mb-3">Contact</h3>
+          <h3 className="font-serif font-medium text-base mb-3">{t('Contact')}</h3>
           <div className="flex flex-col gap-2 text-sm text-white/70 font-sans">
             {contactInfo.phone && (
               <a href={`tel:${contactInfo.phone.replace(/\s/g, '')}`} className="hover:text-white transition-colors">
@@ -61,7 +63,7 @@ export default function Footer() {
             )}
             {contactInfo.email && <span>✉️ {contactInfo.email}</span>}
             {!contactInfo.phone && !contactInfo.address && !contactInfo.email && (
-              <span className="italic text-white/40">Coordonnées à compléter</span>
+              <span className="italic text-white/40">{t('Coordonnées à compléter')}</span>
             )}
           </div>
           {/* Social */}
@@ -101,7 +103,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10 py-4 text-center text-xs text-white/50 font-sans">
-        © {new Date().getFullYear()} Houda Yasmine Marina &amp; Spa — Tous droits réservés
+        © {new Date().getFullYear()} Houda Yasmine Marina &amp; Spa — {t('Tous droits réservés')}
       </div>
     </footer>
   );

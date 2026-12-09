@@ -64,7 +64,7 @@ export const massages: Massage[] = [
       "Massage de la tête aux pieds qui permet d'évacuer les toxines et de recharger le corps en énergie positive. Le masseur presse les carrefours de la circulation lymphatique et veineuse pour en équilibrer les flux ; idéal pour les insomniaques.",
     duration: '50 min',
     price: '150 DT',
-    image: '/images/massage-room2.jpg',
+    image: '/images/massage-head.jpg',
   },
   {
     name: 'Réflexologie plantaire',
@@ -80,7 +80,7 @@ export const massages: Massage[] = [
       'Technique de modelage profond, manuelle ou mécanique, conçue pour déstocker les graisses, activer la circulation sanguine et lymphatique.',
     duration: '30 min',
     price: '70 DT',
-    image: '/images/massage-room3.jpg',
+    image: '/images/massage-treatment-room.jpg',
   },
   {
     name: 'Massage aux Pierres Chaudes',
@@ -88,7 +88,7 @@ export const massages: Massage[] = [
       "Permet d'offrir un contraste thermique sur le corps. La chaleur favorise la détente des muscles et des tensions naturelles du corps et rétablit son flux énergétique.",
     duration: '50 min',
     price: '160 DT',
-    image: '/images/massage-room4.jpg',
+    image: '/images/massage-head.jpg',
   },
   {
     name: 'Massage Relaxant – Complet du corps',
@@ -104,7 +104,7 @@ export const massages: Massage[] = [
       "Massage complet du corps, ses pétrissages détendent les tensions. Il soulage le mal du dos, élimine les toxines, améliore la digestion, réduit la constipation et active la circulation sanguine.",
     duration: '40 min',
     price: '120 DT',
-    image: '/images/massage-room2.jpg',
+    image: '/images/massage-head.jpg',
   },
   {
     name: 'Massage Indien',
@@ -112,7 +112,7 @@ export const massages: Massage[] = [
       "Technique traditionnelle issue de l'Ayurveda. Il utilise des mouvements doux, profonds et rythmiques avec des huiles naturelles pour détendre les muscles, stimuler la circulation sanguine et lymphatique.",
     duration: '50 min',
     price: '160 DT',
-    image: '/images/massage-room3.jpg',
+    image: '/images/massage-treatment-room.jpg',
   },
   {
     name: 'Massage Orientale',
@@ -120,7 +120,7 @@ export const massages: Massage[] = [
       "Un massage du corps complet. L'huile essentielle de rose fait de gestes lents mais précis pour obtenir une sensation de relâchement intense.",
     duration: '50 min',
     price: '120 DT',
-    image: '/images/massage-room4.jpg',
+    image: '/images/massage-head.jpg',
   },
   {
     name: 'Massage Spécial Dos',

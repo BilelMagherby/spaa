@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X, Send } from 'lucide-react';
 import { contactInfo } from '../data/contact';
+import { useLanguage } from '../i18n';
 
 const WA_NUMBER = contactInfo.whatsapp.replace(/\D/g, ''); // 21629604150
 
@@ -12,11 +13,12 @@ const WhatsAppIcon = () => (
 );
 
 export default function WhatsAppButton() {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
-  const [message, setMessage] = useState('Bonjour Houda Yasmine Marina & Spa, je souhaite réserver un soin.');
+  const [message, setMessage] = useState('');
 
   const sendMessage = () => {
-    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message || t('Bonjour Houda Yasmine Marina & Spa, je souhaite réserver un soin.'))}`;
     window.open(url, '_blank');
   };
 
@@ -35,7 +37,7 @@ export default function WhatsAppButton() {
               <div className="font-sans font-semibold text-white text-sm">Houda Yasmine Marina &amp; Spa</div>
               <div className="text-white/80 text-xs flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-white/60 inline-block"></span>
-                Répond rapidement
+                {t('Répond rapidement')}
               </div>
             </div>
             <button onClick={() => setOpen(false)} className="text-white/80 hover:text-white">
@@ -47,21 +49,21 @@ export default function WhatsAppButton() {
           <div className="bg-[#e5ddd5] px-4 py-4" style={{ minHeight: 100 }}>
             <div className="bg-white rounded-lg rounded-tl-none px-3 py-2 shadow-sm max-w-[85%]">
               <p className="text-spa-charcoal text-xs font-sans leading-relaxed">
-                Bonjour 👋 Bienvenue chez Houda Yasmine Marina &amp; Spa !<br/>
-                Comment pouvons-nous vous aider ?
+                {t('Bonjour 👋 Bienvenue chez Houda Yasmine Marina & Spa !')}<br/>
+                {t('Comment pouvons-nous vous aider ?')}
               </p>
-              <span className="text-gray-400 text-[10px] float-right mt-1">maintenant</span>
+              <span className="text-gray-400 text-[10px] float-right mt-1">{t('maintenant')}</span>
             </div>
           </div>
 
           {/* Input */}
           <div className="bg-white px-3 py-3 flex gap-2 items-end border-t border-gray-100">
             <textarea
-              value={message}
+              value={message || t('Bonjour Houda Yasmine Marina & Spa, je souhaite réserver un soin.')}
               onChange={e => setMessage(e.target.value)}
               rows={2}
               className="flex-1 text-xs font-sans text-spa-charcoal border border-gray-200 rounded-xl px-3 py-2 resize-none outline-none focus:border-[#25D366] transition-colors"
-              placeholder="Votre message…"
+              placeholder={t('Votre message…')}
             />
             <button
               onClick={sendMessage}
@@ -76,7 +78,7 @@ export default function WhatsAppButton() {
       {/* FAB */}
       <button
         onClick={() => setOpen(!open)}
-        aria-label="Contacter sur WhatsApp"
+        aria-label={t('Contacter sur WhatsApp')}
         className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200 flex items-center justify-center"
       >
         {open ? <X size={24} /> : <WhatsAppIcon />}

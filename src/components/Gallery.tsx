@@ -1,8 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { galleryImages } from '../data/gallery';
+import { useLanguage } from '../i18n';
 
 export default function Gallery() {
+  const { t } = useLanguage();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false);
 
@@ -44,7 +46,7 @@ export default function Gallery() {
           </svg>
           <div className="lotus-divider">
             <span className="h-px bg-spa-teal/30 w-16"></span>
-            <h2 className="section-title">Notre Galerie</h2>
+            <h2 className="section-title">{t('Notre Galerie')}</h2>
             <span className="h-px bg-spa-teal/30 w-16"></span>
           </div>
         </div>
@@ -65,11 +67,11 @@ export default function Gallery() {
                     <circle cx="32" cy="30" r="4" fill="white"/>
                   </svg>
                   <div>
-                    <p className="font-serif font-medium text-base">Découvrez</p>
-                    <p className="font-serif text-sm">notre espace Spa</p>
+                    <p className="font-serif font-medium text-base">{t('Découvrez')}</p>
+                    <p className="font-serif text-sm">{t('notre espace Spa')}</p>
                   </div>
                   <button className="btn-white text-xs px-4 py-2">
-                    Voir plus de photos →
+                    {t('Voir plus de photos →')}
                   </button>
                 </div>
               );
@@ -83,13 +85,13 @@ export default function Gallery() {
               >
                 <img
                   src={img.src}
-                  alt={img.alt}
+                  alt={t(img.alt)}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   style={{ minHeight: 180 }}
                 />
                 <div className="absolute inset-0 bg-spa-teal/0 group-hover:bg-spa-teal/20 transition-colors duration-300 rounded-2xl" />
                 <div className="absolute bottom-0 left-0 right-0 p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <span className="text-white text-xs font-sans bg-black/40 rounded-full px-2 py-1">{img.alt}</span>
+                  <span className="text-white text-xs font-sans bg-black/40 rounded-full px-2 py-1">{t(img.alt)}</span>
                 </div>
               </div>
             );
@@ -99,7 +101,7 @@ export default function Gallery() {
         {showAll && (
           <div className="text-center mt-6">
             <button onClick={() => setShowAll(false)} className="btn-outline text-sm">
-              Voir moins
+              {t('Voir moins')}
             </button>
           </div>
         )}
@@ -132,11 +134,11 @@ export default function Gallery() {
           <div className="max-w-3xl w-full" onClick={(e) => e.stopPropagation()}>
             <img
               src={galleryImages[lightboxIndex].src}
-              alt={galleryImages[lightboxIndex].alt}
+              alt={t(galleryImages[lightboxIndex].alt)}
               className="w-full max-h-[80vh] object-contain rounded-xl"
             />
             <p className="text-white/70 text-center mt-3 font-sans text-sm">
-              {galleryImages[lightboxIndex].alt} &nbsp;·&nbsp; {lightboxIndex + 1} / {galleryImages.length}
+              {t(galleryImages[lightboxIndex].alt)} &nbsp;·&nbsp; {lightboxIndex + 1} / {galleryImages.length}
             </p>
           </div>
         </div>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, Sparkles, Star, Heart, Leaf } from 'lucide-react';
 import ServiceCard from '../components/ServiceCard';
 import Gallery from '../components/Gallery';
+import { useLanguage } from '../i18n';
 
 const LotusHero = () => (
   <svg width="200" height="200" viewBox="0 0 200 200" fill="none" className="opacity-20">
@@ -55,7 +56,7 @@ const homeServiceCards = [
     icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a8c82" strokeWidth="2"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"/><path d="M12 6v6l4 2"/></svg>,
   },
   {
-    image: '/images/facial-room1.jpg',
+    image: '/images/massage-treatment-room.jpg',
     title: 'Soins Esthétiques',
     description: 'Des soins adaptés pour révéler votre beauté naturelle.',
     details: ['Visage', 'Mains', 'Pieds'],
@@ -66,7 +67,6 @@ const homeServiceCards = [
     image: '/images/massage-room1.jpg',
     title: 'Massages',
     description: 'Libérez les tensions et retrouvez votre équilibre intérieur.',
-    details: ['Relaxant', 'Anti-cellulite', 'Spécial Dos'],
     hash: 'massages',
     icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a8c82" strokeWidth="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>,
   },
@@ -81,6 +81,7 @@ const homeServiceCards = [
 ];
 
 export default function Home() {
+  const { t } = useLanguage();
   useEffect(() => {
     window.scrollTo(0, 0);
     // Reveal on scroll
@@ -100,7 +101,7 @@ export default function Home() {
         <div className="absolute inset-0">
           <img
             src="/images/hammam2.jpg"
-            alt="Spa hero"
+            alt={t('Spa hero')}
             className="w-full h-full object-cover object-center opacity-40"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-spa-beige via-spa-beige/80 to-transparent" />
@@ -124,10 +125,10 @@ export default function Home() {
               </div>
             </div>
             <p className="font-serif italic text-lg md:text-xl text-spa-charcoal/80 leading-relaxed max-w-sm">
-              Une expérience de bien-être unique<br />pour votre corps et votre esprit.
+              {t('UN SPA RAFFINÉ POUR UN SÉJOUR BIEN-ÊTRE À THE Houda Yasmine Marina & Spa, DES VACANCES APAISANTES À HAMMAMET EN TUNISIE')}
             </p>
             <Link to="/services" className="btn-primary self-start">
-              Découvrir nos services <ChevronRight size={16} />
+              {t('Découvrir nos services')} <ChevronRight size={16} />
             </Link>
           </div>
 
@@ -136,7 +137,7 @@ export default function Home() {
             <div className="rounded-3xl overflow-hidden shadow-2xl max-h-[500px]">
               <img
                 src="/images/massage-room2.jpg"
-                alt="Massage relaxant"
+                alt={t('Massage relaxant')}
                 className="w-full h-full object-cover"
                 style={{ maxHeight: 500 }}
               />
@@ -159,7 +160,7 @@ export default function Home() {
             </svg>
             <div className="lotus-divider">
               <span className="h-px bg-spa-teal/30 w-16"></span>
-              <h2 className="section-title">Nos Services</h2>
+              <h2 className="section-title">{t('Nos Services')}</h2>
               <span className="h-px bg-spa-teal/30 w-16"></span>
             </div>
           </div>
@@ -187,8 +188,8 @@ export default function Home() {
                   <div className="w-14 h-14 rounded-full border-2 border-spa-teal/30 flex items-center justify-center">
                     {b.icon}
                   </div>
-                  <h3 className="font-serif font-medium text-sm text-spa-charcoal leading-tight">{b.title}</h3>
-                  <p className="text-spa-gray text-xs font-sans leading-relaxed">{b.desc}</p>
+                  <h3 className="font-serif font-medium text-sm text-spa-charcoal leading-tight">{t(b.title)}</h3>
+                  <p className="text-spa-gray text-xs font-sans leading-relaxed">{t(b.desc)}</p>
                 </div>
               ))}
             </div>
@@ -197,10 +198,10 @@ export default function Home() {
             <div className="md:col-span-2 reveal">
               <div className="bg-spa-teal rounded-2xl p-8 text-white relative overflow-hidden">
                 <BotanicalLeaf className="absolute -right-6 -bottom-6 text-white opacity-10 w-32" />
-                <h3 className="font-serif text-2xl font-medium mb-2">Contactez-nous</h3>
-                <p className="font-sans text-white/80 text-sm mb-6">Pour réserver votre moment de détente.</p>
+                <h3 className="font-serif text-2xl font-medium mb-2">{t('Contactez-nous')}</h3>
+                <p className="font-sans text-white/80 text-sm mb-6">{t('Pour réserver votre moment de détente.')}</p>
                 <Link to="/contact" className="btn-white text-xs">
-                  Nous contacter →
+                  {t('Nous contacter →')}
                 </Link>
               </div>
             </div>
@@ -218,13 +219,13 @@ export default function Home() {
                 <div className="relative aspect-square overflow-hidden rounded-full border-[10px] border-spa-beige shadow-lg ring-1 ring-spa-teal/15">
                   <img
                     src="/images/avatar.jpg"
-                    alt="Portrait de la responsable du spa"
+                    alt={t('Portrait de la responsable du spa')}
                     className="h-full w-full object-cover"
                   />
                 </div>
                 <div className="mx-auto mt-5 flex w-fit items-center gap-2 rounded-full bg-spa-beige px-4 py-2 text-xs font-medium tracking-wide text-spa-teal">
                   <span className="h-2 w-2 rounded-full bg-spa-teal" />
-                  À votre écoute
+                  {t('À votre écoute')}
                 </div>
               </div>
 
@@ -232,17 +233,17 @@ export default function Home() {
                 <div className="mb-4 flex items-center justify-center gap-3 md:justify-start">
                   <span className="h-px w-10 bg-spa-teal/40" />
                   <p className="text-xs font-medium uppercase tracking-[0.22em] text-spa-teal">
-                    Votre bien-être avant tout
+                    {t('Votre bien-être avant tout')}
                   </p>
                 </div>
                 <h2 className="font-serif text-4xl font-medium text-spa-charcoal sm:text-5xl">
                   Imen Chihaoui
                 </h2>
                 <p className="mt-2 font-serif text-xl italic text-spa-teal">
-                  Responsable du spa
+                  {t('Responsable du spa')}
                 </p>
                 <p className="mx-auto mt-5 max-w-lg font-sans text-base leading-relaxed text-spa-gray md:mx-0">
-                  Toute l’équipe vous accueille avec attention pour faire de chaque visite un véritable moment de détente.
+                  {t('Toute l’équipe vous accueille avec attention pour faire de chaque visite un véritable moment de détente.')}
                 </p>
                 <div className="mt-7 flex items-center justify-center gap-3 md:justify-start">
                   <span className="h-px w-8 bg-spa-teal/30" />

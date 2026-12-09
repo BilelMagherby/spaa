@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
 import ContactForm from '../components/ContactForm';
 import { contactInfo } from '../data/contact';
+import { useLanguage } from '../i18n';
 
 const FbIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -15,6 +16,7 @@ const IgIcon = () => (
 );
 
 export default function Contact() {
+  const { t } = useLanguage();
   const [preselectedService, setPreselectedService] = useState('');
 
   useEffect(() => {
@@ -40,9 +42,9 @@ export default function Contact() {
             <path d="M32 50C32 50 24 42 20 32C22 33 25 34 28 33.5C29.5 33.2 31 32.5 32 31.5C33 32.5 34.5 33.2 36 33.5C39 34 42 33 44 32C40 42 32 50 32 50Z" fill="#1a8c82"/>
             <circle cx="32" cy="30" r="4" fill="#1a8c82"/>
           </svg>
-          <h1 className="font-serif text-4xl md:text-5xl text-spa-charcoal mb-3">Contact &amp; Réservation</h1>
+          <h1 className="font-serif text-4xl md:text-5xl text-spa-charcoal mb-3">{t('Contact & Réservation')}</h1>
           <p className="font-sans text-spa-gray text-base max-w-lg mx-auto">
-            Réservez votre moment de bien-être ou contactez-nous pour toute question.
+            {t('Réservez votre moment de bien-être ou contactez-nous pour toute question.')}
           </p>
         </div>
       </div>
@@ -54,11 +56,11 @@ export default function Contact() {
           <div className="flex flex-col gap-8">
             {/* Info cards */}
             <div className="bg-white rounded-2xl shadow-md p-8">
-              <h2 className="font-serif text-2xl text-spa-charcoal mb-6">Nos Coordonnées</h2>
+              <h2 className="font-serif text-2xl text-spa-charcoal mb-6">{t('Nos Coordonnées')}</h2>
 
               {!hasContactInfo && (
                 <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-800 font-sans mb-6">
-                  ⚙️ Les coordonnées seront affichées ici une fois configurées dans <code>src/data/contact.ts</code>.
+                  {t('⚙️ Les coordonnées seront affichées ici une fois configurées dans')} <code>src/data/contact.ts</code>.
                 </div>
               )}
 
@@ -70,7 +72,7 @@ export default function Contact() {
                       <Phone size={18} className="text-spa-teal" />
                     </div>
                     <div>
-                      <div className="text-xs text-spa-gray font-sans">Téléphone</div>
+                      <div className="text-xs text-spa-gray font-sans">{t('Téléphone')}</div>
                       <div className="font-sans font-medium text-spa-charcoal">{contactInfo.phone}</div>
                     </div>
                   </a>
@@ -83,7 +85,7 @@ export default function Contact() {
                       <MessageCircle size={18} className="text-green-500" />
                     </div>
                     <div>
-                      <div className="text-xs text-spa-gray font-sans">WhatsApp</div>
+                      <div className="text-xs text-spa-gray font-sans">{t('WhatsApp')}</div>
                       <div className="font-sans font-medium text-spa-charcoal">{contactInfo.whatsapp}</div>
                     </div>
                   </a>
@@ -94,7 +96,7 @@ export default function Contact() {
                       <Mail size={18} className="text-spa-teal" />
                     </div>
                     <div>
-                      <div className="text-xs text-spa-gray font-sans">Email</div>
+                      <div className="text-xs text-spa-gray font-sans">{t('Email')}</div>
                       <div className="font-sans font-medium text-spa-charcoal">{contactInfo.email}</div>
                     </div>
                   </a>
@@ -110,7 +112,7 @@ export default function Contact() {
                       <MapPin size={18} className="text-spa-teal" />
                     </div>
                     <div>
-                      <div className="text-xs text-spa-gray font-sans">Adresse</div>
+                      <div className="text-xs text-spa-gray font-sans">{t('Adresse')}</div>
                       <div className="font-sans font-medium text-spa-charcoal group-hover:text-spa-teal transition-colors">
                         {contactInfo.address}
                       </div>
@@ -125,10 +127,10 @@ export default function Contact() {
                       <Clock size={18} className="text-spa-teal" />
                     </div>
                     <div>
-                      <div className="text-xs text-spa-gray font-sans mb-1">Horaires</div>
+                      <div className="text-xs text-spa-gray font-sans mb-1">{t('Horaires')}</div>
                       {contactInfo.openingHours.filter(h => h.hours).map(h => (
                         <div key={h.day} className="font-sans text-spa-charcoal text-sm">
-                          <span className="font-medium">{h.day} :</span> {h.hours}
+                          <span className="font-medium">{t(h.day)} :</span> {h.hours}
                         </div>
                       ))}
                     </div>
@@ -159,7 +161,7 @@ export default function Contact() {
             {contactInfo.address ? (
               <div className="bg-white rounded-2xl shadow-md overflow-hidden">
                 <iframe
-                  title="Localisation Houda Yasmine Marina & Spa"
+                  title={t('Localisation Houda Yasmine Marina & Spa')}
                   src={contactInfo.mapsEmbedUrl}
                   className="w-full h-64 border-0"
                   loading="lazy"
@@ -177,7 +179,7 @@ export default function Contact() {
                     rel="noopener noreferrer"
                     className="btn-outline text-xs shrink-0 self-start sm:self-auto"
                   >
-                    Voir sur Google Maps
+                    {t('Voir sur Google Maps')}
                   </a>
                 </div>
               </div>
@@ -185,7 +187,7 @@ export default function Contact() {
               <div className="rounded-2xl overflow-hidden h-48 bg-spa-beige border-2 border-dashed border-spa-teal/30 flex items-center justify-center">
                 <div className="text-center text-spa-gray">
                   <MapPin size={28} className="mx-auto mb-2 text-spa-teal/40" />
-                  <p className="font-sans text-sm text-spa-teal/60">Carte disponible après ajout de l'adresse</p>
+                  <p className="font-sans text-sm text-spa-teal/60">{t("Carte disponible après ajout de l'adresse")}</p>
                 </div>
               </div>
             )}

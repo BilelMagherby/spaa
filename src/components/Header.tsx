@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Menu, X, ChevronDown, Calendar } from 'lucide-react';
+import { useLanguage, type Language } from '../i18n';
 
 const BrandLogo = () => (
   <img
@@ -19,7 +20,30 @@ const serviceDropdownItems = [
   { label: 'Cures Bien-être', to: '/services#cures' },
 ];
 
+function LanguageDropdown() {
+  const { language, setLanguage, t } = useLanguage();
+  const languages: { code: Language; label: string }[] = [
+    { code: 'en', label: 'English' },
+    { code: 'ru', label: 'Russian' },
+    { code: 'ar', label: 'Arabic' },
+  ];
+
+  return (
+    <select
+      value={language}
+      onChange={(event) => setLanguage(event.target.value as Language)}
+      aria-label={t('Language')}
+      className="w-full md:w-auto rounded-full border border-spa-teal/30 bg-white px-3 py-2 text-xs font-medium text-spa-charcoal outline-none transition-colors focus:border-spa-teal"
+    >
+      {languages.map(({ code, label }) => (
+        <option key={code} value={code}>{label}</option>
+      ))}
+    </select>
+  );
+}
+
 export default function Header() {
+  const { t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropOpen, setDropOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -71,7 +95,7 @@ export default function Header() {
               }`
             }
           >
-            Accueil
+            {t('Accueil')}
           </NavLink>
 
           {/* Services with dropdown */}
@@ -80,7 +104,7 @@ export default function Header() {
               className="flex items-center gap-1 text-sm font-sans font-medium text-spa-charcoal hover:text-spa-teal transition-colors"
               onClick={() => navigate('/services')}
             >
-              Services <ChevronDown size={14} className={`transition-transform ${dropOpen ? 'rotate-180' : ''}`} />
+              {t('Services')} <ChevronDown size={14} className={`transition-transform ${dropOpen ? 'rotate-180' : ''}`} />
             </button>
             {dropOpen && (
               <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-52 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50">
@@ -90,7 +114,7 @@ export default function Header() {
                     onClick={() => handleDropClick(item.to)}
                     className="w-full text-left px-4 py-2.5 text-sm font-sans text-spa-charcoal hover:bg-spa-beige hover:text-spa-teal transition-colors"
                   >
-                    {item.label}
+                    {t(item.label)}
                   </button>
                 ))}
               </div>
@@ -109,6 +133,10 @@ export default function Header() {
           </NavLink>
         </nav>
 
+        <div className="hidden md:block">
+          <LanguageDropdown />
+        </div>
+
         {/* CTA button */}
         <Link
           to="/contact"
@@ -116,14 +144,14 @@ export default function Header() {
           onClick={() => setMenuOpen(false)}
         >
           <Calendar size={14} />
-          Réserver un soin
+          {t('Réserver un soin')}
         </Link>
 
         {/* Hamburger */}
         <button
           className="md:hidden text-spa-charcoal p-2"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Menu"
+          aria-label={t('Menu')}
         >
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -132,11 +160,12 @@ export default function Header() {
       {/* Mobile menu */}
       {menuOpen && (
         <div className="md:hidden mobile-menu-enter bg-white border-t border-gray-100 shadow-lg px-4 py-4 flex flex-col gap-3">
+          <LanguageDropdown />
           <NavLink to="/" end onClick={() => setMenuOpen(false)} className="py-2 font-sans font-medium text-spa-charcoal hover:text-spa-teal">
-            Accueil
+            {t('Accueil')}
           </NavLink>
           <div>
-            <div className="py-2 font-sans font-medium text-spa-charcoal">Services</div>
+            <div className="py-2 font-sans font-medium text-spa-charcoal">{t('Services')}</div>
             <div className="pl-4 flex flex-col gap-2">
               {serviceDropdownItems.map((item) => (
                 <button
@@ -144,16 +173,16 @@ export default function Header() {
                   onClick={() => handleDropClick(item.to)}
                   className="text-left py-1.5 text-sm text-spa-gray hover:text-spa-teal"
                 >
-                  {item.label}
+                  {t(item.label)}
                 </button>
               ))}
             </div>
           </div>
           <NavLink to="/contact" onClick={() => setMenuOpen(false)} className="py-2 font-sans font-medium text-spa-charcoal hover:text-spa-teal">
-            Contact
+            {t('Contact')}
           </NavLink>
           <Link to="/contact" onClick={() => setMenuOpen(false)} className="btn-primary justify-center mt-2">
-            <Calendar size={14} /> Réserver un soin
+            <Calendar size={14} /> {t('Réserver un soin')}
           </Link>
         </div>
       )}

@@ -7,6 +7,7 @@ import Services from './pages/Services';
 import Contact from './pages/Contact';
 import WhatsAppButton from './components/WhatsAppButton';
 import { ChevronUp } from 'lucide-react';
+import { LanguageProvider, useLanguage } from './i18n';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -17,6 +18,7 @@ function ScrollToTop() {
 }
 
 function BackToTop() {
+  const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 400);
@@ -29,7 +31,7 @@ function BackToTop() {
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       className="back-to-top"
-      aria-label="Retour en haut"
+      aria-label={t('Retour en haut')}
     >
       <ChevronUp size={22} />
     </button>
@@ -39,21 +41,23 @@ function BackToTop() {
 function App() {
   return (
     <Router>
-      <ScrollToTop />
-      <div className="min-h-screen flex flex-col">
-        <Header />
-        <div className="flex-1">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<Home />} />
-          </Routes>
+      <LanguageProvider>
+        <ScrollToTop />
+        <div className="min-h-screen flex flex-col">
+          <Header />
+          <div className="flex-1">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="*" element={<Home />} />
+            </Routes>
+          </div>
+          <Footer />
         </div>
-        <Footer />
-      </div>
-      <BackToTop />
-      <WhatsAppButton />
+        <BackToTop />
+        <WhatsAppButton />
+      </LanguageProvider>
     </Router>
   );
 }
