@@ -5,14 +5,6 @@ import ServiceCard from '../components/ServiceCard';
 import Gallery from '../components/Gallery';
 import { useLanguage } from '../i18n';
 
-const LotusHero = () => (
-  <svg width="200" height="200" viewBox="0 0 200 200" fill="none" className="opacity-20">
-    <path d="M100 170C100 170 30 130 30 70C30 42 50 22 78 22C86 22 93 24 100 29C107 24 114 22 122 22C150 22 170 42 170 70C170 130 100 170 100 170Z" fill="currentColor"/>
-    <path d="M100 164C100 164 65 140 50 110C57 114 68 118 80 116C86 115 92 112 100 107C108 112 114 115 120 116C132 118 143 114 150 110C135 140 100 164 100 164Z" fill="currentColor" opacity="0.5"/>
-    <circle cx="100" cy="102" r="14" fill="currentColor"/>
-  </svg>
-);
-
 const BotanicalLeaf = ({ className }: { className?: string }) => (
   <svg className={className} width="120" height="180" viewBox="0 0 120 180" fill="none">
     <path d="M60 170C60 170 10 120 10 60C10 20 30 2 60 2C90 2 110 20 110 60C110 120 60 170 60 170Z" fill="currentColor" opacity="0.12"/>
@@ -101,14 +93,22 @@ export default function Home() {
     <main className="pt-16">
       {/* ── HERO ───────────────────────────────────────── */}
       <section className="relative min-h-[85vh] flex items-center overflow-hidden bg-spa-beige">
-        {/* Background image */}
+        {/* Background video */}
         <div className="absolute inset-0">
-          <img
-            src="/images/hammam2.jpg"
-            alt={t('Spa hero')}
-            className="w-full h-full object-cover object-center opacity-40"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-spa-beige via-spa-beige/80 to-transparent" />
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/images/hammam2.jpg"
+            aria-hidden="true"
+            tabIndex={-1}
+            className="w-full h-full object-cover object-center"
+          >
+            <source src="/videos/spa-hero.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-r from-spa-beige/30 via-spa-beige/10 to-transparent" />
         </div>
 
         {/* Botanical decorations */}
@@ -116,7 +116,7 @@ export default function Home() {
         <BotanicalLeaf className="absolute right-0 bottom-0 text-spa-teal pointer-events-none rotate-180" />
 
         {/* Content */}
-        <div className="relative max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-center w-full">
+        <div className="relative max-w-6xl mx-auto px-4 flex items-center w-full">
           <div className="flex flex-col gap-6">
             <div>
               <h1 className="font-script text-5xl md:text-6xl lg:text-7xl text-spa-teal leading-tight">
@@ -128,27 +128,12 @@ export default function Home() {
                 <span className="h-px bg-spa-teal w-12"></span>
               </div>
             </div>
-            <p className="font-serif italic text-lg md:text-xl text-spa-charcoal/80 leading-relaxed max-w-sm">
+            <p className="font-serif italic text-lg md:text-xl text-white leading-relaxed max-w-sm">
               {t('UN SPA RAFFINÉ POUR UN SÉJOUR BIEN-ÊTRE À THE Houda Yasmine Marina & Spa, DES VACANCES APAISANTES À HAMMAMET EN TUNISIE')}
             </p>
             <Link to="/services" className="btn-primary self-start">
               {t('Découvrir nos services')} <ChevronRight size={16} />
             </Link>
-          </div>
-
-          {/* Hero right image */}
-          <div className="hidden md:block relative">
-            <div className="rounded-3xl overflow-hidden shadow-2xl max-h-[500px]">
-              <img
-                src="/images/massage-head.jpg"
-                alt={t('Massage relaxant')}
-                className="w-full h-full object-cover"
-                style={{ maxHeight: 500 }}
-              />
-            </div>
-            <div className="absolute -bottom-4 -left-6">
-              <LotusHero />
-            </div>
           </div>
         </div>
       </section>
