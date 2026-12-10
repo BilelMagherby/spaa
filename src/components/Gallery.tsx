@@ -70,9 +70,6 @@ export default function Gallery() {
                     <p className="font-serif font-medium text-base">{t('Découvrez')}</p>
                     <p className="font-serif text-sm">{t('notre espace Spa')}</p>
                   </div>
-                  <button className="btn-white text-xs px-4 py-2">
-                    {t('Voir plus de photos →')}
-                  </button>
                 </div>
               );
             }

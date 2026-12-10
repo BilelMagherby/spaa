@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
-export type Language = 'en' | 'ru' | 'ar';
+export type Language = 'en' | 'ru' | 'ar' | 'fr';
 
 type Translation = [string, string, string];
 
@@ -218,7 +218,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 function getSavedLanguage(): Language {
   const saved = window.localStorage.getItem('spa-language');
-  return saved === 'ru' || saved === 'ar' || saved === 'en' ? saved : 'en';
+  return saved === 'ru' || saved === 'ar' || saved === 'en' || saved === 'fr' ? saved : 'en';
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
@@ -230,14 +230,20 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (description) {
-      description.content = translations['Une expérience de bien-être unique']?.[['en', 'ru', 'ar'].indexOf(language)] ?? '';
+      if (language === 'fr') {
+        description.content = 'Une expérience de bien-être unique';
+      } else {
+        description.content = translations['Une expérience de bien-être unique']?.[['en', 'ru', 'ar'].indexOf(language)] ?? '';
+      }
     }
   }, [language]);
 
   const value = useMemo<LanguageContextValue>(() => ({
     language,
     setLanguage,
-    t: (text) => translations[text]?.[['en', 'ru', 'ar'].indexOf(language)] ?? text,
+    t: (text) => language === 'fr'
+      ? text
+      : translations[text]?.[['en', 'ru', 'ar'].indexOf(language)] ?? text,
   }), [language]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

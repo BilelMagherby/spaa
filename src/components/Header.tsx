@@ -23,6 +23,7 @@ const serviceDropdownItems = [
 function LanguageDropdown() {
   const { language, setLanguage, t } = useLanguage();
   const languages: { code: Language; label: string }[] = [
+    { code: 'fr', label: 'Français' },
     { code: 'en', label: 'English' },
     { code: 'ru', label: 'Russian' },
     { code: 'ar', label: 'Arabic' },
