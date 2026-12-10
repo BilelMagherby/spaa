@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Sparkles, Star, Heart, Leaf } from 'lucide-react';
+import { ChevronRight, Sparkles, Star, Leaf, Volume2, VolumeX } from 'lucide-react';
 import ServiceCard from '../components/ServiceCard';
 import Gallery from '../components/Gallery';
 import { useLanguage } from '../i18n';
@@ -34,17 +34,11 @@ const benefitBlocks = [
     title: 'Professionnalisme',
     desc: 'Une équipe experte à votre service.',
   },
-  {
-    image: '/images/hammam1.jpg',
-    icon: <Heart size={28} className="text-spa-teal" />,
-    title: 'Cadre Relaxant',
-    desc: 'Un environnement élégant et apaisant.',
-  },
 ];
 
 const homeServiceCards = [
   {
-    image: '/images/hammam2.jpg',
+    image: '/images/jacuzzi.jpg',
     title: 'Rituels Traditionnels',
     description: 'Une expérience authentique alliant tradition et bien-être.',
     details: ['Hammam', 'Gommage', 'Enveloppement', 'Sauna', 'Massage'],
@@ -78,6 +72,8 @@ const homeServiceCards = [
 
 export default function Home() {
   const { t } = useLanguage();
+  const [isVideoMuted, setIsVideoMuted] = useState(true);
+
   useEffect(() => {
     window.scrollTo(0, 0);
     // Reveal on scroll
@@ -97,11 +93,11 @@ export default function Home() {
         <div className="absolute inset-0">
           <video
             autoPlay
-            muted
+            muted={isVideoMuted}
             loop
             playsInline
             preload="metadata"
-            poster="/images/hammam2.jpg"
+            poster="/images/jacuzzi.jpg"
             aria-hidden="true"
             tabIndex={-1}
             className="w-full h-full object-cover object-center"
@@ -110,6 +106,14 @@ export default function Home() {
           </video>
           <div className="absolute inset-0 bg-gradient-to-r from-spa-beige/30 via-spa-beige/10 to-transparent" />
         </div>
+        <button
+          type="button"
+          onClick={() => setIsVideoMuted((muted) => !muted)}
+          aria-label={t(isVideoMuted ? 'Activer le son' : 'Couper le son')}
+          className="absolute bottom-4 right-4 z-10 rounded-full bg-white/85 p-3 text-spa-teal shadow-md transition-colors hover:bg-white"
+        >
+          {isVideoMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+        </button>
 
         {/* Botanical decorations */}
         <BotanicalLeaf className="absolute left-0 top-0 text-spa-teal pointer-events-none" />

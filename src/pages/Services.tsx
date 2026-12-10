@@ -76,7 +76,7 @@ export default function Services() {
           {rituels.map((r) => (
             <div key={r.id} className="card reveal">
               <div className="relative h-52 overflow-hidden">
-                <img src="/images/hammam2.jpg" alt={t(r.title)} className="w-full h-full object-cover" />
+                <img src="/images/jacuzzi.jpg" alt={t(r.title)} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                 <span className="absolute bottom-3 left-3 font-serif text-white text-xl font-medium">{t(r.title)}</span>
               </div>

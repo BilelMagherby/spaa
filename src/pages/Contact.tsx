@@ -57,7 +57,7 @@ export default function Contact() {
             {/* Info cards */}
             <div className="overflow-hidden rounded-2xl bg-white shadow-md">
               <div className="relative h-36">
-                <img src="/images/hammam2.jpg" alt="" className="h-full w-full object-cover" />
+                <img src="/images/jacuzzi.jpg" alt="" className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <h2 className="absolute bottom-4 left-8 font-serif text-2xl text-white">{t('Nos Coordonnées')}</h2>
               </div>
