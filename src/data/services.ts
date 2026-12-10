@@ -155,7 +155,7 @@ export const cures: Cure[] = [
     duration: '3 jours',
     price: '500 DT',
     includes: ["Soin d'hydrothérapie", 'Enveloppement de cryothérapie', 'Massage spécifique'],
-    image: '/images/massage-room2.jpg',
+    image: '/images/massage-treatment-room.jpg',
   },
 ];
 

@@ -25,21 +25,25 @@ const BotanicalLeaf = ({ className }: { className?: string }) => (
 
 const benefitBlocks = [
   {
+    image: '/images/jacuzzi.jpg',
     icon: <Leaf size={28} className="text-spa-teal" />,
     title: 'Bien-être et Sérénité',
     desc: 'Un havre de paix pour votre corps et votre esprit.',
   },
   {
+    image: '/images/massage-treatment-room.jpg',
     icon: <Sparkles size={28} className="text-spa-teal" />,
     title: 'Soins de Qualité',
     desc: 'Des produits et techniques soigneusement sélectionnés.',
   },
   {
+    image: '/images/massage-head.jpg',
     icon: <Star size={28} className="text-spa-teal" />,
     title: 'Professionnalisme',
     desc: 'Une équipe experte à votre service.',
   },
   {
+    image: '/images/hammam1.jpg',
     icon: <Heart size={28} className="text-spa-teal" />,
     title: 'Cadre Relaxant',
     desc: 'Un environnement élégant et apaisant.',
@@ -136,7 +140,7 @@ export default function Home() {
           <div className="hidden md:block relative">
             <div className="rounded-3xl overflow-hidden shadow-2xl max-h-[500px]">
               <img
-                src="/images/massage-room2.jpg"
+                src="/images/massage-head.jpg"
                 alt={t('Massage relaxant')}
                 className="w-full h-full object-cover"
                 style={{ maxHeight: 500 }}
@@ -184,12 +188,16 @@ export default function Home() {
             {/* Benefits */}
             <div className="md:col-span-3 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {benefitBlocks.map((b, i) => (
-                <div key={i} className="reveal flex flex-col items-center text-center gap-3 p-4" style={{ transitionDelay: `${i * 80}ms` }}>
-                  <div className="w-14 h-14 rounded-full border-2 border-spa-teal/30 flex items-center justify-center">
-                    {b.icon}
+                <div key={i} className="reveal flex flex-col items-center text-center gap-3 overflow-hidden rounded-2xl bg-white pb-4 shadow-md" style={{ transitionDelay: `${i * 80}ms` }}>
+                  <div className="relative h-24 w-full">
+                    <img src={b.image} alt="" className="h-full w-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                    <div className="absolute -bottom-4 left-1/2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border-2 border-white bg-white shadow">
+                      {b.icon}
+                    </div>
                   </div>
-                  <h3 className="font-serif font-medium text-sm text-spa-charcoal leading-tight">{t(b.title)}</h3>
-                  <p className="text-spa-gray text-xs font-sans leading-relaxed">{t(b.desc)}</p>
+                  <h3 className="mt-2 px-3 font-serif font-medium text-sm text-spa-charcoal leading-tight">{t(b.title)}</h3>
+                  <p className="px-3 text-spa-gray text-xs font-sans leading-relaxed">{t(b.desc)}</p>
                 </div>
               ))}
             </div>
@@ -197,12 +205,16 @@ export default function Home() {
             {/* Contact CTA card */}
             <div className="md:col-span-2 reveal">
               <div className="bg-spa-teal rounded-2xl p-8 text-white relative overflow-hidden">
+                <img src="/images/jacuzzi.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
+                <div className="absolute inset-0 bg-spa-teal/70" />
                 <BotanicalLeaf className="absolute -right-6 -bottom-6 text-white opacity-10 w-32" />
-                <h3 className="font-serif text-2xl font-medium mb-2">{t('Contactez-nous')}</h3>
-                <p className="font-sans text-white/80 text-sm mb-6">{t('Pour réserver votre moment de détente.')}</p>
-                <Link to="/contact" className="btn-white text-xs">
-                  {t('Nous contacter →')}
-                </Link>
+                <div className="relative">
+                  <h3 className="font-serif text-2xl font-medium mb-2">{t('Contactez-nous')}</h3>
+                  <p className="font-sans text-white/80 text-sm mb-6">{t('Pour réserver votre moment de détente.')}</p>
+                  <Link to="/contact" className="btn-white text-xs">
+                    {t('Nous contacter →')}
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

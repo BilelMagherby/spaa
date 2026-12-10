@@ -55,8 +55,13 @@ export default function Contact() {
           {/* ── Contact info + side ── */}
           <div className="flex flex-col gap-8">
             {/* Info cards */}
-            <div className="bg-white rounded-2xl shadow-md p-8">
-              <h2 className="font-serif text-2xl text-spa-charcoal mb-6">{t('Nos Coordonnées')}</h2>
+            <div className="overflow-hidden rounded-2xl bg-white shadow-md">
+              <div className="relative h-36">
+                <img src="/images/hammam2.jpg" alt="" className="h-full w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                <h2 className="absolute bottom-4 left-8 font-serif text-2xl text-white">{t('Nos Coordonnées')}</h2>
+              </div>
+              <div className="p-8">
 
               {!hasContactInfo && (
                 <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-800 font-sans mb-6">
@@ -155,6 +160,7 @@ export default function Contact() {
                   </div>
                 )}
               </div>
+            </div>
             </div>
 
             {/* Map section */}

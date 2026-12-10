@@ -97,9 +97,14 @@ export default function ContactForm({ preselectedService }: { preselectedService
     }`;
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-md p-8 flex flex-col gap-5">
-      <h3 className="font-serif text-2xl text-spa-charcoal mb-1">{t('Réserver un soin')}</h3>
+    <form onSubmit={handleSubmit} className="overflow-hidden rounded-2xl bg-white shadow-md flex flex-col gap-5">
+      <div className="relative h-36">
+        <img src="/images/massage-head.jpg" alt="" className="h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+        <h3 className="absolute bottom-4 left-8 font-serif text-2xl text-white">{t('Réserver un soin')}</h3>
+      </div>
 
+      <div className="flex flex-col gap-5 p-8 pt-3">
       {status === 'error' && (
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex gap-3 items-start text-sm text-amber-800">
           <AlertCircle size={18} className="shrink-0 mt-0.5" />
@@ -165,6 +170,7 @@ export default function ContactForm({ preselectedService }: { preselectedService
       <p className="text-xs text-spa-gray text-center font-sans">
         {t('* Champs obligatoires. Votre demande sera confirmée par retour.')}
       </p>
+      </div>
     </form>
   );
 }

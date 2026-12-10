@@ -53,7 +53,7 @@ export default function Services() {
       {/* Page hero */}
       <div className="bg-spa-beige relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src="/images/massage-room4.jpg" alt="" className="w-full h-full object-cover opacity-20" />
+          <img src="/images/massage-treatment-room.jpg" alt="" className="w-full h-full object-cover opacity-20" />
         </div>
         <div className="relative max-w-4xl mx-auto px-4 py-16 text-center">
           <svg className="mx-auto mb-4" width="48" height="48" viewBox="0 0 64 64" fill="none">
@@ -210,14 +210,18 @@ export default function Services() {
         </div>
 
         {/* Contact CTA */}
-        <div className="reveal mt-10 rounded-2xl bg-spa-teal text-white p-10 text-center">
-          <h3 className="font-serif text-3xl mb-3">{t('Prête à vous offrir ce moment ?')}</h3>
-          <p className="font-sans text-white/80 mb-6 max-w-md mx-auto">
-            {t("Contactez-nous pour réserver votre soin ou obtenir plus d’informations.")}
-          </p>
-          <Link to="/contact" className="btn-white">
-            {t('Réserver maintenant →')}
-          </Link>
+        <div className="reveal relative mt-10 overflow-hidden rounded-2xl bg-spa-teal p-10 text-center text-white">
+          <img src="/images/jacuzzi.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
+          <div className="absolute inset-0 bg-spa-teal/70" />
+          <div className="relative">
+            <h3 className="font-serif text-3xl mb-3">{t('Prête à vous offrir ce moment ?')}</h3>
+            <p className="font-sans text-white/80 mb-6 max-w-md mx-auto">
+              {t("Contactez-nous pour réserver votre soin ou obtenir plus d’informations.")}
+            </p>
+            <Link to="/contact" className="btn-white">
+              {t('Réserver maintenant →')}
+            </Link>
+          </div>
         </div>
       </div>
     </main>

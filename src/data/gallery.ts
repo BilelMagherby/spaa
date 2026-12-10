@@ -11,9 +11,9 @@ export const galleryImages: GalleryImage[] = [
   { id: 3, src: '/images/hammam2.jpg',        alt: 'Hammam traditionnel', category: 'Hammam' },
   { id: 4, src: '/images/jacuzzi.jpg',        alt: 'Hydrothérapie jacuzzi', category: 'Hydrothérapie' },
   { id: 5, src: '/images/massage-treatment-room.jpg',  alt: 'Salle de soins visage', category: 'Soins' },
-  { id: 6, src: '/images/massage-room2.jpg', alt: 'Salle de massage double', category: 'Massages' },
+  { id: 6, src: '/images/massage-head.jpg', alt: 'Soin du visage', category: 'Soins' },
   { id: 7, src: '/images/massage-treatment-room.jpg',  alt: 'Cabine esthétique', category: 'Soins' },
-  { id: 8, src: '/images/massage-room3.jpg', alt: 'Espace massage', category: 'Massages' },
-  { id: 9, src: '/images/massage-room4.jpg', alt: 'Salle de relaxation', category: 'Massages' },
+  { id: 8, src: '/images/hammam1.jpg', alt: 'Hammam traditionnel', category: 'Hammam' },
+  { id: 9, src: '/images/massage-treatment-room.jpg', alt: 'Cabine de soins esthétiques', category: 'Soins' },
 ];
 
